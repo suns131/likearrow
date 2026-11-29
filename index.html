@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>似箭 — 箭頭歸巢解謎</title>
+<meta name="description" content="似箭：把每支箭送回家的箭頭歸巢解謎遊戲。">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one calm column; the dark icon block is the only loud element. */
+:root {
+  --bg: #f6f6f4;
+  --card: #ffffff;
+  --ink: #1d1d1f;
+  --dim: #6e6e73;
+  --line: #e3e3e6;
+  --night: #141418;
+  --red: #ff5a52; --blue: #4b8dff; --amber: #ffc23d; --green: #35c98a;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121215; --card: #1b1b20; --ink: #f2f2f4; --dim: #a1a1a8; --line: #2b2b31; --night: #0b0b0d; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #121215; --card: #1b1b20; --ink: #f2f2f4; --dim: #a1a1a8; --line: #2b2b31; --night: #0b0b0d; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.75; }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; display: flex; flex-direction: column; gap: 48px; }
+header { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+header svg { width: 120px; height: 120px; border-radius: 27px; flex: none; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+h1 { font-size: 3rem; font-weight: 900; line-height: 1.1; margin: 0; letter-spacing: .02em; }
+.tag { color: var(--dim); margin: 6px 0 0; font-size: 1.1rem; }
+.soon { display: inline-block; margin-top: 12px; padding: 4px 14px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: .9rem; font-weight: 700; }
+h2 { font-size: 1.4rem; font-weight: 700; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 1.05rem; margin: 20px 0 4px; }
+section p, section li { max-width: 65ch; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.rule { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; min-width: 0; }
+.rule b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.rule span { color: var(--dim); font-size: .95rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+.policy { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; }
+.policy ul { padding-left: 1.2em; margin: 6px 0; }
+.meta { color: var(--dim); font-size: .9rem; }
+footer { color: var(--dim); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 20px; }
+a { color: inherit; }
+</style>
+<style>body{margin:0} *{box-sizing:border-box} nav a{margin-right:16px}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 1024 1024" role="img" aria-label="似箭 圖示">
+  <defs>
+    <radialGradient id="bg" cx="42%" cy="35%" r="85%">
+      <stop offset="0" stop-color="#34363d"/>
+      <stop offset="0.6" stop-color="#18191d"/>
+      <stop offset="1" stop-color="#0c0c0f"/>
+    </radialGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.32" stop-color="#e2e4ea"/>
+      <stop offset="0.5" stop-color="#8e929c"/>
+      <stop offset="0.62" stop-color="#d9dce3"/>
+      <stop offset="0.85" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#aeb2bb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="770" cy="340" r="190" fill="url(#glow)"/>
+  <!-- chrome arrow: rises, turns, glides home -->
+  <path d="M300 820 L300 520 Q300 340 480 340 L560 340" fill="none" stroke="url(#chrome)" stroke-width="128" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="700,340 548,240 548,440" fill="url(#chrome)" stroke="url(#chrome)" stroke-width="28" stroke-linejoin="round"/>
+  <!-- home point -->
+  <circle cx="790" cy="340" r="62" fill="#ffffff"/>
+  <!-- Y2K sparkles -->
+  <path d="M232 214 Q240 262 288 270 Q240 278 232 326 Q224 278 176 270 Q224 262 232 214 Z" fill="url(#chrome)"/>
+  <path d="M780 640 Q785 668 813 673 Q785 678 780 706 Q775 678 747 673 Q775 668 780 640 Z" fill="#d9dce3" fill-opacity="0.8"/>
+</svg>
+    <div>
+      <h1>似箭</h1>
+      <p class="tag">把每支箭送回家。一款箭頭歸巢解謎遊戲。</p>
+      <span class="soon">iPhone 即將上架</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>怎麼玩</h2>
+    <div class="rules">
+      <div class="rule"><b><span class="dot" style="background:var(--blue)"></span>點一下箭頭</b><span>它會往前滑，掉進第一個還有空位的圓點。</span></div>
+      <div class="rule"><b><span class="dot" style="background:var(--amber)"></span>注意順序</b><span>圓點的空位有限，太早放錯箭頭，別的箭頭就沒地方回家。</span></div>
+      <div class="rule"><b><span class="dot" style="background:var(--red)"></span>少走幾步</b><span>步數越接近最佳解，分數倍率越高，星星也越多。</span></div>
+      <div class="rule"><b><span class="dot" style="background:var(--green)"></span>210 個圖形</b><span>八個章節，炸彈、條紋、彩虹、幽靈、結冰箭頭一一登場。</span></div>
+    </div>
+  </section>
+
+  <section><h2>隱私權政策</h2><p><a href="privacy.html">閱讀「似箭」的隱私權政策</a></p></section>
+
+  <section id="support">
+    <h2>支援</h2>
+    <p>遇到問題或想給建議，請在 App Store 的「似箭」頁面留下評論，或透過 App Store 頁面上的開發者聯絡方式與我們聯繫。</p>
+  </section>
+
+  <footer>© 2026 似箭 · 音效：400 Sounds Pack · 圖形取材自 Bootstrap Icons（MIT）</footer>
+</div>
+
+</body>
+</html>

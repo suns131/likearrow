@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>似箭 隱私權政策</title>
+<meta name="description" content="似箭 App 的隱私權政策。">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one calm column; the dark icon block is the only loud element. */
+:root {
+  --bg: #f6f6f4;
+  --card: #ffffff;
+  --ink: #1d1d1f;
+  --dim: #6e6e73;
+  --line: #e3e3e6;
+  --night: #141418;
+  --red: #ff5a52; --blue: #4b8dff; --amber: #ffc23d; --green: #35c98a;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121215; --card: #1b1b20; --ink: #f2f2f4; --dim: #a1a1a8; --line: #2b2b31; --night: #0b0b0d; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #121215; --card: #1b1b20; --ink: #f2f2f4; --dim: #a1a1a8; --line: #2b2b31; --night: #0b0b0d; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.75; }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; display: flex; flex-direction: column; gap: 48px; }
+header { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+header svg { width: 120px; height: 120px; border-radius: 27px; flex: none; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+h1 { font-size: 3rem; font-weight: 900; line-height: 1.1; margin: 0; letter-spacing: .02em; }
+.tag { color: var(--dim); margin: 6px 0 0; font-size: 1.1rem; }
+.soon { display: inline-block; margin-top: 12px; padding: 4px 14px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: .9rem; font-weight: 700; }
+h2 { font-size: 1.4rem; font-weight: 700; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 1.05rem; margin: 20px 0 4px; }
+section p, section li { max-width: 65ch; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.rule { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; min-width: 0; }
+.rule b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.rule span { color: var(--dim); font-size: .95rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+.policy { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; }
+.policy ul { padding-left: 1.2em; margin: 6px 0; }
+.meta { color: var(--dim); font-size: .9rem; }
+footer { color: var(--dim); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 20px; }
+a { color: inherit; }
+</style>
+<style>body{margin:0} *{box-sizing:border-box} nav a{margin-right:16px}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 1024 1024" role="img" aria-label="似箭 圖示">
+  <defs>
+    <radialGradient id="bg" cx="42%" cy="35%" r="85%">
+      <stop offset="0" stop-color="#34363d"/>
+      <stop offset="0.6" stop-color="#18191d"/>
+      <stop offset="1" stop-color="#0c0c0f"/>
+    </radialGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.32" stop-color="#e2e4ea"/>
+      <stop offset="0.5" stop-color="#8e929c"/>
+      <stop offset="0.62" stop-color="#d9dce3"/>
+      <stop offset="0.85" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#aeb2bb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="770" cy="340" r="190" fill="url(#glow)"/>
+  <!-- chrome arrow: rises, turns, glides home -->
+  <path d="M300 820 L300 520 Q300 340 480 340 L560 340" fill="none" stroke="url(#chrome)" stroke-width="128" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="700,340 548,240 548,440" fill="url(#chrome)" stroke="url(#chrome)" stroke-width="28" stroke-linejoin="round"/>
+  <!-- home point -->
+  <circle cx="790" cy="340" r="62" fill="#ffffff"/>
+  <!-- Y2K sparkles -->
+  <path d="M232 214 Q240 262 288 270 Q240 278 232 326 Q224 278 176 270 Q224 262 232 214 Z" fill="url(#chrome)"/>
+  <path d="M780 640 Q785 668 813 673 Q785 678 780 706 Q775 678 747 673 Q775 668 780 640 Z" fill="#d9dce3" fill-opacity="0.8"/>
+</svg>
+    <div>
+      <h1>似箭</h1>
+      <p class="tag">把每支箭送回家。一款箭頭歸巢解謎遊戲。</p>
+      <span class="soon">iPhone 即將上架</span>
+    </div>
+  </header>
+
+  <section id="privacy" class="policy">
+    <h2>隱私權政策</h2>
+    <p class="meta">生效日期：2026 年 11 月 29 日</p>
+    <p>「似箭」（以下稱本遊戲）重視你的隱私。本政策說明本遊戲會使用哪些資料，以及用途。</p>
+    <h3>我們自己不蒐集個人資料</h3>
+    <p>本遊戲不需要註冊帳號，也不會要求你的姓名、電子郵件或聯絡方式。遊戲進度、星星、聖遺物與設定只儲存在你的裝置上，刪除 App 時一併刪除。</p>
+    <h3>廣告</h3>
+    <p>本遊戲的免費版本會顯示廣告，由 AppLovin（AppLovin MAX）及其合作的廣告網路提供。為了投放與衡量廣告，它們可能處理：</p>
+    <ul>
+      <li>裝置資訊（機型、系統版本、語言、時區）與 IP 位址</li>
+      <li>廣告識別碼（IDFA）——只有在你於系統的「允許追蹤」提示中同意時才會取得</li>
+      <li>廣告互動資料（是否觀看、點擊）</li>
+    </ul>
+    <p>你可以隨時在 iPhone 的「設定 › 隱私權與安全性 › 追蹤」關閉追蹤。AppLovin 的隱私權政策：https://www.applovin.com/privacy/</p>
+    <h3>購買</h3>
+    <p>「移除廣告・解鎖背景」的購買由 Apple 的 App Store 處理。本遊戲不會取得你的付款資訊，只會收到「已購買」的確認，用來移除廣告與恢復購買。</p>
+    <h3>兒童</h3>
+    <p>本遊戲並非針對 13 歲以下兒童設計，也不會在知情的情況下蒐集兒童的個人資料。</p>
+    <h3>政策變更</h3>
+    <p>若本政策有變更，會更新本頁並修改上方的生效日期。</p>
+  </section>
+  <p><a href="index.html">← 回到首頁</a></p>
+</div>
+</body>
+</html>
